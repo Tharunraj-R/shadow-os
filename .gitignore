@@ -191,3 +191,6 @@ temp/
 *.swp
 .DS_Store
 Thumbs.db
+# Exclude all environment files including templates
+.env
+.env.*
