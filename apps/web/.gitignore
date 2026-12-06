@@ -1,0 +1,107 @@
+# ==============================
+# SHADOW OS - GITIGNORE
+# ==============================
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Secrets and credentials
+secrets/
+credentials/
+credentials.json
+secrets.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+.npmrc
+.pypirc
+
+# Node.js and React
+node_modules/
+dist/
+build/
+.next/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Python and FastAPI
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Java and Spring Boot
+target/
+*.class
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Rust and Tauri
+target/
+*.rs.bk
+
+# Mobile and Expo
+.expo/
+.expo-shared/
+local.properties
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# AI models and weights
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+.cache/
+temp/
+tmp/
+
+# Local AI memory and user data
+data/private/
+data/memory/
+data/sessions/
+uploads/
+screenshots/
+
+# IDE settings
+.vscode/
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local AI coding tool configuration
+.codex/
+.claude/

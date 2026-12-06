@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${SHADOW_DB_URL}
+    username: ${SHADOW_DB_USERNAME}
+    password: ${SHADOW_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 2000
+      validation-timeout: 1000
+      data-source-properties:
+        connectTimeout: 2
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    baseline-on-migrate: false

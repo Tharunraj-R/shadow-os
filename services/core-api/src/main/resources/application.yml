@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: core-api
+  jackson:
+    deserialization:
+      fail-on-reading-dup-tree-key: true
+  jpa:
+    open-in-view: false
+  flyway:
+    clean-disabled: true
+  sql:
+    init:
+      mode: never
+
+server:
+  address: 127.0.0.1
+  port: 8080
+  servlet:
+    session:
+      timeout: 30m
+      tracking-modes: cookie
+      cookie:
+        name: SHADOW_SESSION
+        http-only: true
+        same-site: strict
+        secure: ${SHADOW_SESSION_SECURE:false}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: false
+
+shadow:
+  ai:
+    enabled: ${SHADOW_AI_ENABLED:false}
+    base-url: ${SHADOW_AI_BASE_URL:http://127.0.0.1:8000}
+    service-token: ${SHADOW_AI_SERVICE_TOKEN:}
+    connect-timeout: ${SHADOW_AI_CONNECT_TIMEOUT:3s}
+    request-timeout: ${SHADOW_AI_REQUEST_TIMEOUT:220s}
+    default-provider: ${SHADOW_AI_DEFAULT_PROVIDER:ollama}
+    default-model: ${SHADOW_AI_DEFAULT_MODEL:qwen2.5:0.5b}
+
+management:
+  health:
+    db:
+      enabled: false
+  endpoints:
+    access:
+      default: none
+    web:
+      discovery:
+        enabled: false
+      exposure:
+        include: health
+  endpoint:
+    health:
+      access: read-only
+      show-details: never
+      show-components: never
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!database"
+  autoconfigure:
+    exclude: org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+  flyway:
+    enabled: false

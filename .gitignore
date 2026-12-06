@@ -1,0 +1,193 @@
+# Shadow OS browser testing profiles
+.phase-*-chrome*/
+.phase-*-browser*/
+.playwright/
+playwright-report/
+test-results/
+browser-profiles/
+browser-data/
+user-data-dir/
+
+# Additional Python environments
+.venv*/
+
+# Local Maven repository
+.m2/
+
+# Internal development prompts
+/phase*-prompt.txt
+
+# Local credentials
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Database temporary files
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+secrets/
+credentials/
+
+# Browser testing profiles
+.phase-*-chrome*/
+.phase-*-browser*/
+browser-profiles/
+browser-data/
+user-data-dir/
+
+# Testing artifacts
+.playwright/
+playwright-report/
+test-results/
+
+# Python environments
+.venv*/
+venv/
+__pycache__/
+
+# Maven
+.m2/
+target/
+
+# Internal development prompts
+/phase*-prompt.txt
+
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+
+# Local databases and logs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+
+# Additional local credentials and tooling
+.envrc
+.env-*
+.env_*
+credentials*.json
+secrets*.json
+service-account*.json
+api-key*.txt
+api_keys.*
+tokens.json
+auth-token*.txt
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+.npmrc
+.pypirc
+.netrc
+.pgpass
+.aws/
+.ssh/
+.codex/
+.claude/
+settings-security.xml
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Build, coverage and dependency caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+env/
+.gradle/
+*.class
+*.jar
+*.war
+.next/
+.vite/
+.expo/
+.cache/
+coverage/
+*.tsbuildinfo
+
+# Databases, journals and local dumps
+*.db-journal
+*.sqlite-journal
+*.sqlite3-journal
+*.mdb
+*.accdb
+*.dump
+*.bak
+
+# AI model weights and local model stores
+*.gguf
+*.ggml
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.tflite
+pytorch_model*.bin
+.ollama/
+models/blobs/
+
+# Browser credentials, storage and test output
+.pw-auth/
+.auth/
+playwright/.auth/
+playwright/.cache/
+blob-report/
+cypress/screenshots/
+cypress/videos/
+Cookies
+Cookies-journal
+Login Data
+Login Data-journal
+Web Data
+Web Data-journal
+Local State
+Local Storage/
+Session Storage/
+IndexedDB/
+Sessions/
+storageState*.json
+storage-state*.json
+cookies.json
+session.json
+sessions.json
+*.har
+
+# Internal prompts, local data and temporary output
+phase*-prompt.txt
+data/private/
+data/memory/
+data/sessions/
+private-data/
+user-data/
+uploads/
+screenshots/
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+.DS_Store
+Thumbs.db

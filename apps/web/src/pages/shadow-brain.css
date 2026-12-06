@@ -1,0 +1,105 @@
+@reference "../index.css";
+
+.brain-chat {
+  @apply mx-auto flex w-full min-h-0 min-w-0 max-w-5xl flex-1 flex-col rounded-2xl border border-line bg-night;
+}
+
+.brain-header {
+  @apply flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-t-2xl border-b border-line bg-surface px-4 py-4 sm:px-6;
+}
+
+.brain-heading, .brain-details, .brain-chip, .brain-action {
+  @apply flex items-center gap-2;
+}
+
+.brain-heading { @apply min-w-0; }
+.brain-heading h1 { overflow-wrap: anywhere; }
+.brain-action { @apply min-h-11 shrink-0; }
+.brain-header > .brain-action { @apply max-w-full; white-space: normal; }
+.brain-header > .brain-action span { overflow-wrap: anywhere; }
+.brain-new-compact { display: none; }
+@media (max-width: 32rem) {
+  .brain-new-full { display: none; }
+  .brain-new-compact { display: inline; }
+}
+.brain-action.brain-stop { @apply border-rose-400/60 bg-rose-950 text-rose-100 hover:border-rose-300; }
+.brain-copy { @apply mt-2 min-h-9; }
+.brain-response-actions { @apply flex min-w-0 flex-wrap items-center gap-x-2; }
+.brain-response-actions small { @apply basis-full; }
+.brain-heading h1 { @apply text-xl sm:text-2xl; }
+.brain-details { @apply w-full min-w-0 flex-wrap; }
+.brain-chip { @apply min-h-8 min-w-0 rounded-md border border-line bg-night px-2 text-xs text-muted; }
+.brain-chip i { @apply size-2 shrink-0 rounded-full bg-amber-300; }
+.brain-chip[data-ready="true"] i { @apply bg-accent; }
+.brain-model { @apply min-h-9 max-w-full basis-64; }
+.brain-length { @apply min-h-9 max-w-full flex-wrap; }
+.brain-model select, .brain-length select {
+  @apply min-h-8 min-w-0 flex-1 rounded-sm bg-night font-mono font-medium text-violet-200;
+  text-overflow: ellipsis;
+}
+.brain-model select:disabled, .brain-length select:disabled { @apply cursor-not-allowed text-muted; }
+.brain-model-status { @apply w-full text-xs text-muted; }
+.brain-model-status:empty { @apply sr-only; }
+.brain-privacy { @apply text-cyan-200; }
+
+.brain-transcript {
+  @apply flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto overscroll-y-contain px-4 py-6 sm:px-8;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+}
+
+@media (height < 40rem), (width < 20rem) {
+  .brain-transcript { min-height: 10rem; max-height: 55dvh; overscroll-behavior-y: auto; }
+}
+.brain-transcript:focus-visible { outline-offset: -3px; }
+.brain-welcome { @apply mx-auto my-auto grid w-full max-w-xl justify-items-center text-center; }
+.brain-emblem {
+  @apply mb-4 grid size-18 place-items-center rounded-2xl border border-violet-400/35 text-violet-200;
+  background: linear-gradient(145deg, rgb(139 92 246 / .24), rgb(34 211 238 / .09));
+}
+.brain-welcome h2 { @apply text-2xl font-semibold tracking-tight sm:text-4xl; }
+.brain-welcome p { @apply mt-2 text-sm text-muted sm:text-base; }
+.brain-suggestions { @apply mt-6 grid w-full grid-cols-2 gap-2 sm:gap-3; }
+.brain-suggestions button {
+  overflow-wrap: anywhere;
+  @apply flex min-w-0 min-h-13 items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-left text-sm font-medium transition-colors hover:border-violet-400 hover:bg-violet-400/10 sm:px-4;
+}
+.brain-suggestions svg { @apply shrink-0 text-violet-300; }
+.brain-suggestions svg:last-child { @apply ml-auto hidden text-muted sm:block; }
+
+.brain-messages { @apply mx-auto grid w-full min-w-0 max-w-3xl grid-cols-[minmax(0,1fr)] gap-5; }
+.brain-message { @apply min-w-0 rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-relaxed sm:text-base; }
+.brain-message[data-role="user"] { @apply ml-auto max-w-[90%] border-violet-400/25 bg-violet-500/10; }
+.brain-message > span { @apply block text-xs font-semibold text-violet-200; }
+.brain-message p { @apply mt-1.5 whitespace-pre-wrap; overflow-wrap: anywhere; }
+.brain-message small { @apply mt-1.5 block text-sm text-muted; }
+
+.brain-footer { @apply shrink-0 px-4 pb-4 sm:px-8 sm:pb-6; }
+.brain-status, .brain-error, .brain-composer { @apply mx-auto w-full max-w-3xl; }
+.brain-status { @apply text-sm text-cyan-200; }
+.brain-status:not(:empty) { @apply mb-2; }
+.brain-context {
+  @apply mx-auto mb-2 w-full min-w-0 max-w-3xl rounded-lg border border-line bg-surface text-xs text-muted;
+  overflow-wrap: anywhere;
+}
+.brain-context summary { @apply cursor-pointer rounded-lg px-3 py-2 text-cyan-200; }
+.brain-context > div { @apply grid gap-1.5 px-3 pb-2; }
+.brain-context-warning { @apply text-amber-200; }
+.brain-error { @apply mb-2 rounded-lg border border-rose-400/25 bg-rose-400/10 px-3 py-2 text-sm text-rose-200; }
+.brain-composer {
+  @apply rounded-xl border border-line bg-surface p-2 transition-colors focus-within:border-violet-400 sm:p-3;
+}
+.brain-composer textarea {
+  @apply block max-h-36 min-h-11 w-full resize-none rounded-md px-2 py-2 text-base leading-6 placeholder:text-muted;
+}
+.brain-composer-bar { @apply mt-1 flex items-center justify-between gap-3 px-1 text-xs text-muted; }
+.brain-composer-bar p { min-width: 0; overflow-wrap: anywhere; }
+.brain-composer-bar [data-invalid="true"] { @apply text-rose-200; }
+.brain-send { @apply size-11 shrink-0 p-0; }
+.brain-confirmation {
+  @apply fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-line bg-surface p-5 text-ink;
+}
+.brain-confirmation::backdrop { background: rgb(0 0 0 / .7); }
+.brain-confirmation h2 { @apply text-xl font-semibold; }
+.brain-confirmation p { @apply mt-2 text-sm text-muted; }
+.brain-confirmation > div { @apply mt-5 flex flex-wrap justify-end gap-2; }
